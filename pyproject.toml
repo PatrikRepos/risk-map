@@ -1,0 +1,18 @@
+[project]
+name = "risk-map"
+version = "0.1.0"
+description = "Interactive 3D terrain map showing fire insurance pricing deviation"
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0.0",
+    "plotly>=5.18.0",
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+    "ruff>=0.1.0",
+    "pyright>=1.1.0",
+]

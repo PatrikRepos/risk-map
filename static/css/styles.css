@@ -1,0 +1,403 @@
+/* Fire Insurance Risk Map Styles */
+
+:root {
+    --color-primary: #2563eb;
+    --color-positive: #dc2626;
+    --color-negative: #16a34a;
+    --color-neutral: #64748b;
+    --color-background: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    padding: 1rem 2rem;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.subtitle {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Risk Type Selector */
+.risk-type-selector {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--color-background);
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+}
+
+.risk-type-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.risk-type-btn:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+}
+
+.risk-type-btn.active {
+    background: var(--color-primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.risk-type-btn:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Map Container */
+.map-container {
+    flex: 1;
+    position: relative;
+    background: var(--color-surface);
+}
+
+#terrain-plot {
+    width: 100%;
+    height: calc(100vh - 120px);
+    min-height: 500px;
+}
+
+/* Detail Panel */
+.detail-panel {
+    position: absolute;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    height: 100%;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    z-index: 20;
+}
+
+.detail-panel.visible {
+    right: 0;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    background: var(--color-surface);
+    z-index: 1;
+}
+
+.panel-header h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--color-text);
+}
+
+.panel-content {
+    padding: 1.5rem;
+}
+
+.placeholder-text {
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.loading {
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.error {
+    color: var(--color-positive);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+/* Detail Sections */
+.detail-section {
+    margin-bottom: 1.5rem;
+}
+
+.detail-section:last-child {
+    margin-bottom: 0;
+}
+
+.detail-section h3 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.detail-row .label {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.detail-row .value {
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.detail-row .value.price {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.detail-row .value.positive {
+    color: var(--color-positive);
+}
+
+.detail-row .value.negative {
+    color: var(--color-negative);
+}
+
+/* Deviation Display */
+.deviation-display {
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+}
+
+.deviation-display.positive {
+    background: #fef2f2;
+}
+
+.deviation-display.negative {
+    background: #f0fdf4;
+}
+
+.deviation-value {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+}
+
+.deviation-display.positive .deviation-value {
+    color: var(--color-positive);
+}
+
+.deviation-display.negative .deviation-value {
+    color: var(--color-negative);
+}
+
+.deviation-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Tariff Comparison */
+.tariff-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.tariff-column {
+    background: var(--color-background);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+}
+
+.tariff-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tariff-column .detail-row {
+    padding: 0.25rem 0;
+}
+
+.tariff-column .detail-row .label {
+    font-size: 0.75rem;
+}
+
+.tariff-column .detail-row .value {
+    font-size: 0.75rem;
+}
+
+/* Price History Chart */
+.price-chart {
+    width: 100%;
+    height: 280px;
+    margin-top: 0.5rem;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+/* Footer */
+.footer {
+    padding: 0.75rem 2rem;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.stats .separator {
+    color: var(--color-border);
+}
+
+.disclaimer {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+    }
+
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .header h1 {
+        font-size: 1.25rem;
+    }
+
+    .risk-type-selector {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .risk-type-btn {
+        flex: 1;
+        text-align: center;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .detail-panel {
+        width: 100%;
+        right: -100%;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .stats {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tariff-comparison {
+        grid-template-columns: 1fr;
+    }
+}

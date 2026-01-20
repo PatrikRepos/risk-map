@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Opportunities Map - Germany</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <h1>Risk Opportunities Map</h1>
+                <div class="risk-type-selector" role="tablist" aria-label="Risk type selection">
+                    <button class="risk-type-btn active" data-risk-type="fire" role="tab" aria-selected="true">Fire</button>
+                    <button class="risk-type-btn" data-risk-type="water" role="tab" aria-selected="false">Water</button>
+                    <button class="risk-type-btn" data-risk-type="storm" role="tab" aria-selected="false">Storm</button>
+                </div>
+            </div>
+            <p class="subtitle" id="subtitle">Germany - Fire Insurance Premium Deviation vs Competitors</p>
+        </header>
+
+        <div class="main-content">
+            <div class="map-container">
+                <div id="terrain-plot"></div>
+            </div>
+
+            <aside class="detail-panel" id="detail-panel">
+                <div class="panel-header">
+                    <h2>Region Details</h2>
+                    <button class="close-btn" id="close-panel" aria-label="Close panel">&times;</button>
+                </div>
+                <div class="panel-content" id="panel-content">
+                    <p class="placeholder-text">Click on a marker to see detailed fire premium comparison.</p>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <div class="stats" id="stats">
+                <span>Loading statistics...</span>
+            </div>
+            <p class="disclaimer">Demo with synthetic data for demonstration purposes only.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+</body>
+</html>
